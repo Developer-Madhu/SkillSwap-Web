@@ -8,9 +8,34 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { List, Award, Calendar, Star } from 'lucide-react';
+import { List, Award, Calendar, Star, UserCheck } from 'lucide-react';
 import SuggestedMatches from '@/components/dashboard/suggested-matches';
 import { BadgeCard } from '@/components/dashboard/badge-card';
+
+function ProfileCompletionCard() {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Profile Completion</CardTitle>
+                <CardDescription>Complete your profile to get better matches.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="flex items-center gap-4">
+                    <div className="text-3xl font-bold text-primary">75%</div>
+                    <div className="flex-1">
+                        <Progress value={75} className="h-2" />
+                        <p className="text-xs text-muted-foreground mt-1">Next: Add profile picture</p>
+                    </div>
+                </div>
+                <Button className="mt-4 w-full" variant="secondary">
+                    <UserCheck className="mr-2 h-4 w-4" />
+                    Complete Profile
+                </Button>
+            </CardContent>
+        </Card>
+    )
+}
+
 
 export default function DashboardPage() {
   return (
@@ -78,8 +103,8 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-      <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
+        <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="font-headline">Suggested Matches</CardTitle>
             <CardDescription>
@@ -90,8 +115,9 @@ export default function DashboardPage() {
             <SuggestedMatches />
           </CardContent>
         </Card>
-        <div className="space-y-4">
+        <div className="space-y-4 md:space-y-8">
             <BadgeCard />
+            <ProfileCompletionCard />
         </div>
       </div>
     </>
