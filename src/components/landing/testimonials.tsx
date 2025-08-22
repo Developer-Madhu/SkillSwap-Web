@@ -24,7 +24,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32">
+    <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
@@ -38,13 +38,13 @@ export function Testimonials() {
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16 mt-12">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="bg-card">
+            <Card key={index} className="bg-card border-border/80">
               <CardContent className="pt-6">
-                <blockquote className="text-lg font-semibold leading-snug">
+                <blockquote className="text-base font-semibold leading-snug">
                   “{testimonial.quote}”
                 </blockquote>
-                <div className="mt-4 flex items-center gap-2">
-                  <Avatar className="h-10 w-10">
+                <div className="mt-6 flex items-center gap-4">
+                  <Avatar className="h-12 w-12">
                     <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
                     <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                   </Avatar>

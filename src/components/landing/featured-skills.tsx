@@ -56,7 +56,7 @@ const skills = [
 
 export function FeaturedSkills() {
   return (
-    <section id="featured-skills" className="w-full py-12 md:py-24 lg:py-32 bg-card">
+    <section id="featured-skills" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/50">
       <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
         <div className="space-y-3">
           <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
@@ -66,7 +66,7 @@ export function FeaturedSkills() {
             From creative arts to technical expertise, find talented individuals ready to share their knowledge.
           </p>
         </div>
-        <div className="w-full max-w-5xl mx-auto">
+        <div className="w-full max-w-6xl mx-auto">
           <Carousel
             opts={{
               align: 'start',
@@ -77,19 +77,21 @@ export function FeaturedSkills() {
             <CarouselContent>
               {skills.map((skill, index) => (
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 p-4">
-                  <Card className="h-full flex flex-col">
-                    <CardHeader>
-                      <Image
-                        alt={skill.title}
-                        className="aspect-video w-full rounded-md object-cover"
-                        height={225}
-                        src={skill.image}
-                        width={400}
-                        data-ai-hint={skill.imageHint}
-                      />
-                      <CardTitle className="pt-4 font-headline">{skill.title}</CardTitle>
+                  <Card className="h-full flex flex-col group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <CardHeader className="p-0">
+                      <div className="overflow-hidden">
+                        <Image
+                          alt={skill.title}
+                          className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          height={225}
+                          src={skill.image}
+                          width={400}
+                          data-ai-hint={skill.imageHint}
+                        />
+                      </div>
+                      <CardTitle className="p-6 pb-2 font-headline">{skill.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="flex-grow">
+                    <CardContent className="flex-grow p-6 pt-0">
                       <div className="flex items-center gap-2">
                         <Avatar className="h-8 w-8">
                           <AvatarImage src={skill.avatar} alt={skill.user} />
@@ -97,19 +99,19 @@ export function FeaturedSkills() {
                         </Avatar>
                         <span className="text-sm font-medium">{skill.user}</span>
                       </div>
-                      <div className="text-sm text-muted-foreground mt-2">
-                        Wants to learn: <Badge variant="outline">{skill.wants}</Badge>
+                      <div className="text-sm text-muted-foreground mt-4">
+                        Wants to learn: <Badge variant="secondary">{skill.wants}</Badge>
                       </div>
                     </CardContent>
-                    <CardFooter>
-                      <Button className="w-full" variant="secondary">Request Swap</Button>
+                    <CardFooter className="p-6 pt-0">
+                      <Button className="w-full">Request Swap</Button>
                     </CardFooter>
                   </Card>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex" />
-            <CarouselNext className="hidden sm:flex" />
+            <CarouselPrevious className="hidden sm:flex -left-12" />
+            <CarouselNext className="hidden sm:flex -right-12" />
           </Carousel>
         </div>
       </div>

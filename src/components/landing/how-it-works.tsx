@@ -7,7 +7,7 @@ export function HowItWorks() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm text-secondary-foreground">
               How It Works
             </div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
@@ -19,10 +19,12 @@ export function HowItWorks() {
           </div>
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16 mt-12">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium font-headline">Sign Up</CardTitle>
-              <UserPlus className="h-6 w-6 text-primary" />
+          <Card className="bg-transparent border-0 shadow-none text-center">
+            <CardHeader className="flex flex-col items-center justify-center space-y-4 pb-4">
+              <div className="p-4 bg-primary/10 rounded-full">
+                <UserPlus className="h-8 w-8 text-primary" />
+              </div>
+              <CardTitle className="text-xl font-medium font-headline">1. Sign Up</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
@@ -30,10 +32,12 @@ export function HowItWorks() {
               </p>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium font-headline">List Skills</CardTitle>
-              <List className="h-6 w-6 text-primary" />
+          <Card className="bg-transparent border-0 shadow-none text-center">
+            <CardHeader className="flex flex-col items-center justify-center space-y-4 pb-4">
+               <div className="p-4 bg-primary/10 rounded-full">
+                <List className="h-8 w-8 text-primary" />
+              </div>
+              <CardTitle className="text-xl font-medium font-headline">2. Find Matches</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
@@ -41,10 +45,12 @@ export function HowItWorks() {
               </p>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium font-headline">Swap & Learn</CardTitle>
-              <Repeat className="h-6 w-6 text-primary" />
+          <Card className="bg-transparent border-0 shadow-none text-center">
+            <CardHeader className="flex flex-col items-center justify-center space-y-4 pb-4">
+              <div className="p-4 bg-primary/10 rounded-full">
+                <Repeat className="h-8 w-8 text-primary" />
+              </div>
+              <CardTitle className="text-xl font-medium font-headline">3. Swap & Learn</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
