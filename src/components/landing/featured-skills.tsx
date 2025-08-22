@@ -10,6 +10,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 const skills = [
   {
@@ -56,7 +58,7 @@ const skills = [
 
 export function FeaturedSkills() {
   return (
-    <section id="featured-skills" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/50">
+    <section id="featured-skills" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
       <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
         <div className="space-y-3">
           <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">
@@ -79,7 +81,7 @@ export function FeaturedSkills() {
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 p-4">
                   <Card className="h-full flex flex-col group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
                     <CardHeader className="p-0">
-                      <div className="overflow-hidden">
+                      <div className="overflow-hidden rounded-t-lg">
                         <Image
                           alt={skill.title}
                           className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -89,9 +91,9 @@ export function FeaturedSkills() {
                           data-ai-hint={skill.imageHint}
                         />
                       </div>
-                      <CardTitle className="p-6 pb-2 font-headline">{skill.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="flex-grow p-6 pt-0">
+                    <CardContent className="flex-grow p-6 space-y-4">
+                       <CardTitle className="font-headline text-lg text-left">{skill.title}</CardTitle>
                       <div className="flex items-center gap-2">
                         <Avatar className="h-8 w-8">
                           <AvatarImage src={skill.avatar} alt={skill.user} />
@@ -99,7 +101,7 @@ export function FeaturedSkills() {
                         </Avatar>
                         <span className="text-sm font-medium">{skill.user}</span>
                       </div>
-                      <div className="text-sm text-muted-foreground mt-4">
+                      <div className="text-sm text-left text-muted-foreground mt-4">
                         Wants to learn: <Badge variant="secondary">{skill.wants}</Badge>
                       </div>
                     </CardContent>
@@ -110,9 +112,17 @@ export function FeaturedSkills() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex -left-12" />
-            <CarouselNext className="hidden sm:flex -right-12" />
+            <CarouselPrevious className="hidden sm:flex -left-4" />
+            <CarouselNext className="hidden sm:flex -right-4" />
           </Carousel>
+        </div>
+         <div className="mt-8">
+            <Button asChild variant="link" className="group">
+                <Link href="/dashboard">
+                    Explore All Skills
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+            </Button>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Star } from 'lucide-react';
 
 const testimonials = [
   {
@@ -38,9 +39,16 @@ export function Testimonials() {
         </div>
         <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16 mt-12">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="bg-card border-border/80">
-              <CardContent className="pt-6">
-                <blockquote className="text-base font-semibold leading-snug">
+            <Card key={index} className="bg-card border-border/80 flex flex-col">
+              <CardContent className="pt-6 flex-grow flex flex-col">
+                <div className="flex items-center mb-2">
+                    <Star className="w-4 h-4 text-accent fill-accent" />
+                    <Star className="w-4 h-4 text-accent fill-accent" />
+                    <Star className="w-4 h-4 text-accent fill-accent" />
+                    <Star className="w-4 h-4 text-accent fill-accent" />
+                    <Star className="w-4 h-4 text-accent fill-accent" />
+                </div>
+                <blockquote className="text-base text-foreground/90 flex-grow">
                   “{testimonial.quote}”
                 </blockquote>
                 <div className="mt-6 flex items-center gap-4">
