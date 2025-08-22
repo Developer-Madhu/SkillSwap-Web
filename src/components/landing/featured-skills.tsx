@@ -97,9 +97,9 @@ export function FeaturedSkills() {
                         </Avatar>
                         <span className="text-sm font-medium">{skill.user}</span>
                       </div>
-                      <p className="text-sm text-muted-foreground mt-2">
+                      <div className="text-sm text-muted-foreground mt-2">
                         Wants to learn: <Badge variant="outline">{skill.wants}</Badge>
-                      </p>
+                      </div>
                     </CardContent>
                     <CardFooter>
                       <Button className="w-full" variant="secondary">Request Swap</Button>
